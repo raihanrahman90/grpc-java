@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package cafe;
+
+option java_multiple_files = true;
+option java_package = "com.raihan.grpc_demo.kitchen";
+option java_outer_classname = "KitchenProto";
+
+service KitchenService {
+  rpc processOrder (OrderRequest) returns (OrderResponse);
+}
+
+message OrderRequest {
+  string orderId = 1;
+  string customerName = 2;
+  repeated Item items = 3;
+}
+
+message Item {
+  string name = 1;
+  int32 quantity = 2;
+}
+
+message OrderResponse {
+  string orderId = 1;
+  string status = 2;
+}
